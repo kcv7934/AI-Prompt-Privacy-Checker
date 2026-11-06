@@ -1,0 +1,11 @@
+{
+  "name": "ai-prompt-privacy-checker",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/demo-server.mjs",
+    "test": "node --test"
+  }
+}
