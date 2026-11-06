@@ -1,0 +1,160 @@
+#appc-root,
+#appc-root *,
+.appc-resolved-card,
+.appc-resolved-card * { box-sizing: border-box; }
+
+#appc-root {
+  --appc-ink: #171628;
+  --appc-muted: #6f6b80;
+  --appc-violet: #625bff;
+  --appc-violet-dark: #4c43d6;
+  --appc-violet-soft: #efedff;
+  --appc-line: rgba(50, 45, 90, .12);
+  position: fixed;
+  width: auto;
+  color: var(--appc-ink);
+  font: 12px/1.35 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: none;
+  z-index: 2147483646;
+}
+
+#appc-root[hidden] { display: none !important; }
+#appc-root .appc-shell { position: relative; display: inline-flex; align-items: flex-start; }
+
+#appc-root .appc-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  appearance: none;
+  border: 1px solid rgba(204, 199, 225, .78);
+  border-radius: 999px;
+  padding: 3px 10px 3px 3px;
+  color: #28253b;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 7px 22px rgba(25, 20, 58, .14);
+  font: inherit;
+  font-weight: 780;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+#appc-root .appc-trigger:hover,
+#appc-root .appc-trigger:focus-visible,
+#appc-root .appc-trigger[aria-expanded="true"] { border-color: rgba(98,91,255,.5); box-shadow: 0 9px 26px rgba(98,91,255,.22); outline: none; transform: translateY(-1px); }
+#appc-root .appc-trigger-summary { white-space: nowrap; }
+#appc-root[data-state="warning"] .appc-trigger-summary,
+#appc-root[data-state="protected"] .appc-trigger-summary { color: var(--appc-violet-dark); }
+#appc-root[data-state="error"] .appc-trigger-summary { color: #a2295f; }
+#appc-root[data-state="scanning"] .appc-mark { animation: appc-pulse 900ms ease-in-out infinite; }
+
+.appc-mark {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #786ff4, #5146d5);
+  box-shadow: 0 3px 9px rgba(87, 73, 202, .28);
+}
+.appc-mark::before,
+.appc-mark::after,
+.appc-mark i { content: ""; position: absolute; display: block; border-radius: 3px; background: white; transform: rotate(45deg); }
+.appc-mark::before { width: 3px; height: 13px; left: 8px; top: 6px; }
+.appc-mark::after { width: 3px; height: 13px; right: 7px; top: 6px; }
+.appc-mark i { width: 8px; height: 3px; top: 12px; left: 9px; }
+.appc-mark-small { width: 23px; height: 23px; border-radius: 7px; }
+
+#appc-root .appc-popover {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 0;
+  width: min(336px, calc(100vw - 24px));
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(210, 207, 227, .9);
+  border-radius: 16px;
+  color: var(--appc-ink);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 22px 55px rgba(17, 13, 43, .2);
+  backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+#appc-root .appc-popover[hidden] { display: none; }
+#appc-root .appc-topline,
+#appc-root .appc-state-row,
+#appc-root .appc-actions,
+.appc-resolved-card .appc-resolved-header,
+.appc-resolved-card .appc-resolved-controls { display: flex; align-items: center; }
+#appc-root .appc-topline,
+#appc-root .appc-state-row { justify-content: space-between; gap: 10px; }
+#appc-root .appc-brand { display: flex; align-items: center; gap: 8px; }
+#appc-root .appc-brand > span:last-child,
+.appc-resolved-card .appc-resolved-header > span:nth-child(2) { display: grid; }
+#appc-root .appc-brand strong { font-size: 13px; letter-spacing: -.01em; }
+#appc-root .appc-brand small { color: var(--appc-muted); font-size: 10px; }
+#appc-root .appc-close { width: 24px; height: 24px; border: 1px solid var(--appc-line); border-radius: 50%; padding: 0; color: var(--appc-muted); background: #f7f7fb; font: 700 15px/1 system-ui; cursor: pointer; }
+
+#appc-root .appc-state-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--appc-line); }
+#appc-root .appc-state-copy { display: flex; align-items: center; min-width: 0; gap: 7px; }
+#appc-root .appc-status-copy { margin: 0; overflow: hidden; color: var(--appc-muted); text-overflow: ellipsis; white-space: nowrap; }
+#appc-root .appc-status-icon { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #9895a7; }
+#appc-root[data-state="safe"] .appc-status-icon,
+#appc-root[data-state="idle"] .appc-status-icon { background: #3b9f6b; }
+#appc-root[data-state="warning"] .appc-status-icon { background: #dc8b2e; box-shadow: 0 0 0 4px rgba(220,139,46,.12); }
+#appc-root[data-state="protected"] .appc-status-icon { background: var(--appc-violet); box-shadow: 0 0 0 4px rgba(99,87,216,.12); }
+#appc-root[data-state="error"] .appc-status-icon { background: #c94f5c; }
+#appc-root[data-state="scanning"] .appc-status-icon { background: var(--appc-violet); animation: appc-pulse 900ms ease-in-out infinite; }
+#appc-root .appc-count { flex: 0 0 auto; padding: 3px 7px; border-radius: 999px; color: var(--appc-violet-dark); background: var(--appc-violet-soft); font-size: 10px; font-weight: 750; }
+#appc-root .appc-count[hidden] { display: none; }
+
+#appc-root .appc-findings { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
+#appc-root .appc-findings:empty { display: none; }
+#appc-root .appc-findings li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 7px; min-width: 0; padding: 7px 8px; border: 1px solid rgba(99,87,216,.13); border-radius: 9px; background: rgba(242,239,255,.68); }
+#appc-root .appc-entity-type { color: var(--appc-violet-dark); font-size: 9px; font-weight: 820; letter-spacing: .04em; }
+#appc-root .appc-entity-value { overflow: hidden; color: #39364b; text-overflow: ellipsis; white-space: nowrap; }
+#appc-root .appc-arrow { display: none; }
+#appc-root code { grid-column: 2 / -1; justify-self: start; padding: 2px 5px; border-radius: 5px; color: #4c419e; background: rgba(255,255,255,.85); font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+#appc-root .appc-actions { justify-content: flex-end; gap: 7px; margin-top: 10px; }
+#appc-root .appc-button { min-height: 29px; border-radius: 8px; padding: 5px 9px; font: inherit; font-weight: 720; cursor: pointer; }
+#appc-root .appc-button:disabled { cursor: not-allowed; opacity: .4; }
+#appc-root .appc-button-quiet { border: 1px solid var(--appc-line); color: #57536b; background: #fafafd; }
+#appc-root .appc-button-primary { border: 1px solid var(--appc-violet); color: white; background: linear-gradient(180deg, #7169ec, #5950d6); box-shadow: 0 5px 12px rgba(89,76,201,.2); }
+#appc-root .appc-boundary { margin: 8px 0 -1px; color: #9592a4; font-size: 9px; text-align: right; }
+
+.appc-highlight-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2147483645; }
+.appc-highlight-layer, .appc-highlight-layer * { box-sizing: border-box; }
+.appc-entity-highlight { position: fixed; border-bottom: 2px solid rgba(98,91,255,.92); border-radius: 4px; background: rgba(98,91,255,.16); box-shadow: 0 0 0 1px rgba(98,91,255,.08), 0 3px 14px rgba(98,91,255,.16); pointer-events: none; }
+.appc-textarea-mirror { color: transparent; pointer-events: none; z-index: -1; }
+
+.appc-resolved-card { --appc-violet: #6357d8; margin: 18px 0 6px; padding: 12px; border: 1px solid rgba(99,87,216,.2); border-radius: 14px; color: #242238; background: linear-gradient(145deg, #fbfaff, #f5f2ff); box-shadow: 0 8px 26px rgba(51,43,113,.08); font: 12px/1.45 Inter, ui-sans-serif, system-ui, sans-serif; }
+.appc-resolved-card .appc-resolved-header { gap: 8px; }
+.appc-resolved-card .appc-resolved-header > span:nth-child(2) { margin-right: auto; }
+.appc-resolved-card .appc-resolved-header strong { font-size: 12px; }
+.appc-resolved-card .appc-resolved-header small { color: #777386; font-size: 9.5px; }
+.appc-resolved-card .appc-resolved-controls { gap: 5px; }
+.appc-resolved-card button { border: 1px solid rgba(99,87,216,.2); border-radius: 7px; padding: 5px 7px; color: #554ab7; background: rgba(255,255,255,.8); font: 700 9.5px/1.2 ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+.appc-resolved-card .appc-resolved-body { margin-top: 10px; padding: 10px; border: 1px solid rgba(99,87,216,.11); border-radius: 9px; background: rgba(255,255,255,.78); white-space: pre-wrap; }
+.appc-resolved-card .appc-resolved-body[hidden] { display: none; }
+.appc-resolved-card mark { border-radius: 4px; padding: 1px 3px; color: #332b81; background: #ded8ff; box-shadow: inset 0 -1px 0 rgba(99,87,216,.28); }
+.appc-resolved-card .appc-resolved-note { margin: 8px 0 0; color: #858193; font-size: 9.5px; }
+
+@keyframes appc-pulse { 50% { opacity: .4; transform: scale(.88); } }
+
+@media (prefers-color-scheme: dark) {
+  #appc-root { --appc-ink: #f3efff; --appc-muted: #b9b4c9; --appc-line: rgba(224,218,255,.13); }
+  #appc-root .appc-trigger { border-color: rgba(113,104,150,.6); color: #f3efff; background: rgba(39,37,50,.96); }
+  #appc-root .appc-popover { border-color: rgba(112,105,145,.7); color: #f3efff; background: rgba(35,33,46,.97); }
+  #appc-root .appc-close, #appc-root .appc-button-quiet { color: #d5d0e6; background: rgba(255,255,255,.06); }
+  #appc-root .appc-findings li { background: rgba(99,87,216,.13); }
+  #appc-root .appc-entity-value { color: #e1ddec; }
+  #appc-root code { color: #d9d3ff; background: rgba(255,255,255,.06); }
+  .appc-resolved-card { color: #f2efff; background: linear-gradient(145deg, #292635, #211f2c); }
+  .appc-resolved-card button, .appc-resolved-card .appc-resolved-body { color: #ddd7ff; background: rgba(255,255,255,.06); }
+  .appc-resolved-card mark { color: #f6f3ff; background: #4e458e; }
+}
+
