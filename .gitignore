@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node/Chrome extension artifacts
+node_modules/
+dist/
+.DS_Store
