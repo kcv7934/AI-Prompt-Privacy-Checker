@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Prompt Privacy Checker",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Locally detects and redacts identifiers in ChatGPT prompts, with optional local response restoration.",
   "permissions": ["storage"],
   "host_permissions": ["https://chatgpt.com/*"],

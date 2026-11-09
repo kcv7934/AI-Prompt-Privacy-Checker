@@ -11,8 +11,11 @@ const ASSISTANT_SELECTORS = [
   "[data-message-author-role='assistant']",
   "article[data-testid*='conversation-turn'][data-message-author-role='assistant']",
   "[data-testid*='conversation-turn'] [data-message-author-role='assistant']",
-  "article[data-testid^='conversation-turn-']"
+  "[data-testid*='work-output']",
+  "[data-testid*='output-card']"
 ];
+
+const RESPONSE_PLACEHOLDER_PATTERN = /\[(?:PERSON|EMAIL|PHONE)_\d+\]/;
 
 let root = null;
 let attachedComposer = null;
@@ -571,11 +574,129 @@ function processAssistantResponses() {
   for (const selector of ASSISTANT_SELECTORS) {
     document.querySelectorAll(selector).forEach((element) => elements.add(element));
   }
+  const fallbackHosts = discoverPlaceholderResponseHosts();
+  fallbackHosts.forEach((element) => elements.add(element));
   elements.forEach((element) => {
     // Prefer the actual assistant message node over its enclosing turn article.
     if (element.matches("article") && element.querySelector("[data-message-author-role='assistant']")) return;
     resolveAssistantResponse(element);
   });
+}
+
+function discoverPlaceholderResponseHosts() {
+  const hosts = new Set();
+  const roots = document.querySelectorAll("main, [role='main']");
+
+  for (const scanRoot of roots) {
+    const walker = document.createTreeWalker(scanRoot, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!RESPONSE_PLACEHOLDER_PATTERN.test(node.nodeValue || "")) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        return parent && !isExcludedResponseElement(parent)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    let node = walker.nextNode();
+    while (node) {
+      const host = findFallbackResponseHost(node.parentElement, scanRoot);
+      if (host) hosts.add(host);
+      node = walker.nextNode();
+    }
+  }
+
+  return hosts;
+}
+
+function findFallbackResponseHost(start, scanRoot) {
+  const controlledRegion = findNearestControlledRegion(start, scanRoot);
+  if (controlledRegion?.type === "user") return null;
+  if (controlledRegion?.type === "response") return controlledRegion.element;
+
+  let element = start;
+  let structuralFallback = null;
+
+  for (let depth = 0; element && depth < 14; depth += 1, element = element.parentElement) {
+    if (isExcludedResponseElement(element)) return null;
+    if (element.matches("[data-message-author-role='assistant']")) return element;
+    if (element.matches("[data-message-author-role='user']")) return null;
+    const turn = element.matches("[data-testid*='conversation-turn']");
+    if (turn) {
+      if (element.querySelector("[data-message-author-role='user']") &&
+          !element.querySelector("[data-message-author-role='assistant']")) return null;
+      return element;
+    }
+
+    if (!structuralFallback && element.matches("article, [role='article'], section, [data-testid]")) {
+      structuralFallback = element;
+    }
+
+    // ChatGPT Work renders generated output as a card rather than a normal
+    // assistant turn. Its card includes response controls but may not expose
+    // data-message-author-role. Pick the smallest such container so we do not
+    // attach a restored preview to the entire conversation.
+    if (hasResponseControls(element) && RESPONSE_PLACEHOLDER_PATTERN.test(element.innerText || "")) {
+      return element;
+    }
+
+    if (element === scanRoot) break;
+  }
+
+  return structuralFallback && !isExcludedResponseElement(structuralFallback)
+    ? structuralFallback
+    : null;
+}
+
+function findNearestControlledRegion(start, scanRoot) {
+  let element = start;
+
+  for (let depth = 0; element && depth < 14; depth += 1, element = element.parentElement) {
+    const labels = getButtonLabels(element);
+    if (labels.length) {
+      const isUserMessage = labels.some((label) => /\bcopy message\b/i.test(label));
+      const isOutput = labels.some((label) => /\b(?:open editor|expand output|create output)\b/i.test(label));
+
+      // Stop at the smallest ancestor that owns controls. This distinguishes
+      // the user's "Copy message" row from a Work output card before a broad
+      // conversation container can combine both regions.
+      if (isUserMessage && !isOutput) return { type: "user", element };
+      if (isOutput || hasResponseControls(element)) return { type: "response", element };
+    }
+
+    if (element === scanRoot) break;
+  }
+
+  return null;
+}
+
+function getButtonLabels(element) {
+  return Array.from(element.querySelectorAll("button"), (button) => [
+    button.getAttribute("aria-label"),
+    button.getAttribute("title"),
+    button.getAttribute("data-testid"),
+    button.textContent
+  ].filter(Boolean).join(" "));
+}
+
+function hasResponseControls(element) {
+  const labels = getButtonLabels(element);
+  const hasOutputAction = labels.some((label) => /\b(?:open editor|expand output|create output)\b/i.test(label));
+  const hasCopyAction = labels.some((label) => /\bcopy\b/i.test(label));
+  const editableOutput = Array.from(element.querySelectorAll("[contenteditable='true'], textarea"))
+    .some((candidate) => candidate !== attachedComposer && !attachedComposer?.contains(candidate));
+
+  return hasOutputAction || (hasCopyAction && editableOutput);
+}
+
+function isExcludedResponseElement(element) {
+  if (element.closest("#appc-root, .appc-resolved-card")) return true;
+
+  // Work-mode answers can themselves be editable. Exclude only the actual
+  // prompt composer rather than every textarea/contenteditable on the page.
+  if (attachedComposer && (element === attachedComposer || attachedComposer.contains(element))) return true;
+  const composerForm = attachedComposer?.closest("form");
+  return Boolean(composerForm && composerForm.contains(element));
 }
 
 async function resolveAssistantResponse(element) {
@@ -586,7 +707,7 @@ async function resolveAssistantResponse(element) {
   const clone = element.cloneNode(true);
   clone.querySelectorAll(".appc-resolved-card").forEach((card) => card.remove());
   const sourceText = (clone.innerText || clone.textContent || "").trim();
-  if (!/\[(?:PERSON|EMAIL|PHONE)_\d+\]/.test(sourceText)) return;
+  if (!RESPONSE_PLACEHOLDER_PATTERN.test(sourceText)) return;
   const existing = element.querySelector(":scope > .appc-resolved-card");
   if (responseSources.get(element) === sourceText && existing) return;
 

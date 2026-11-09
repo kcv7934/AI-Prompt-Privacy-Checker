@@ -106,7 +106,7 @@ The implementation ports the small, proven pieces of production Accord Guard tha
 - stable placeholder identity across prompts in one tab session.
 - placeholder-vault serialization and numbering after a simulated service-worker restart.
 
-The repository also includes `test/fixtures/chatgpt-response.html`, a browser-level ChatGPT DOM fixture used to verify that one assistant placeholder produces exactly one restored Accord card.
+The repository also includes `test/fixtures/chatgpt-response.html`, a browser-level DOM fixture covering both a standard ChatGPT assistant turn and the card-based ChatGPT Work output layout.
 
 Automated tests verify the core modules. They do not prove behavior against the live ChatGPT DOM; complete the manual checklist below before recording.
 

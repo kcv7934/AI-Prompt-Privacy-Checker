@@ -9,6 +9,7 @@
       body { margin: 0; min-height: 100vh; color: #eee; background: #111; font: 16px/1.5 system-ui; }
       main { width: min(760px, calc(100% - 32px)); margin: 60px auto; }
       article { padding: 24px; border-radius: 18px; background: #242424; }
+      section[data-testid="work-output-card"] { margin-top: 24px; padding: 24px; border-radius: 18px; background: #242424; }
       form { position: fixed; right: 0; bottom: 20px; left: 0; width: min(760px, calc(100% - 32px)); margin: auto; padding: 20px 20px 56px; border-radius: 24px; background: #202020; }
       #prompt-textarea { min-height: 42px; outline: none; }
       form > button { position: absolute; bottom: 15px; left: 18px; border: 0; color: white; background: transparent; font-size: 26px; }
@@ -49,6 +50,13 @@
       <article data-testid="conversation-turn-2">
         <div data-message-author-role="assistant">The protected address is [EMAIL_2].</div>
       </article>
+      <div data-message-author-role="user">
+        <p>Create a work output.</p>
+        <section data-testid="work-output-card">
+          <button type="button" aria-label="Copy output">Copy</button>
+          <div contenteditable="true" aria-label="Start writing">Work output uses the protected address [EMAIL_2].</div>
+        </section>
+      </div>
     </main>
     <form>
       <div id="prompt-textarea" class="ProseMirror" contenteditable="true" role="textbox"></div>
@@ -57,4 +65,3 @@
     <script src="/extension/content/content.js"></script>
   </body>
 </html>
-
