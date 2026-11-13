@@ -1,0 +1,177 @@
+[
+  {
+    "prompt": "Ask Jordan Lee to email jordan.lee@example.com or call (212) 555-0147.",
+    "expected": [
+      { "type": "PERSON", "value": "Jordan Lee" },
+      { "type": "EMAIL", "value": "jordan.lee@example.com" },
+      { "type": "PHONE", "value": "(212) 555-0147" }
+    ]
+  },
+  {
+    "prompt": "Contact Taylor Brooks at 646-555-0198.",
+    "expected": [
+      { "type": "PERSON", "value": "Taylor Brooks" },
+      { "type": "PHONE", "value": "646-555-0198" }
+    ]
+  },
+  { "prompt": "Please summarize this article.", "expected": [] },
+  {
+    "prompt": "Yesterday I met Alex Morgan at the library.",
+    "expected": [{ "type": "PERSON", "value": "Alex Morgan" }]
+  },
+  {
+    "prompt": "Send the invoice to support@example.org.",
+    "expected": [{ "type": "EMAIL", "value": "support@example.org" }]
+  },
+  { "prompt": "Ask Project Status to review the report.", "expected": [] },
+  {
+    "prompt": "Call 9175550134 to confirm the appointment.",
+    "expected": [{ "type": "PHONE", "value": "9175550134" }]
+  },
+  {
+    "prompt": "Email Priya Shah at priya.shah@example.com.",
+    "expected": [
+      { "type": "PERSON", "value": "Priya Shah" },
+      { "type": "EMAIL", "value": "priya.shah@example.com" }
+    ]
+  },
+  {
+    "prompt": "My name is Morgan Chen and I need an outline.",
+    "expected": [{ "type": "PERSON", "value": "Morgan Chen" }]
+  },
+  {
+    "prompt": "Professor Elaine Carter will review the slides.",
+    "expected": [{ "type": "PERSON", "value": "Elaine Carter" }]
+  },
+  {
+    "prompt": "I spoke to Sam yesterday.",
+    "expected": [{ "type": "PERSON", "value": "Sam" }]
+  },
+  {
+    "prompt": "Explain the difference between supervised and unsupervised learning.",
+    "expected": []
+  },
+  {
+    "prompt": "Tell Avery Stone to call 212-555-0122.",
+    "expected": [
+      { "type": "PERSON", "value": "Avery Stone" },
+      { "type": "PHONE", "value": "212-555-0122" }
+    ]
+  },
+  {
+    "prompt": "Email sales@mycompany.io for pricing.",
+    "expected": [{ "type": "EMAIL", "value": "sales@mycompany.io" }]
+  },
+  { "prompt": "The phrase New York refers to a city.", "expected": [] },
+  {
+    "prompt": "My name is Sofia Rivera. Sofia Rivera needs a response.",
+    "expected": [
+      { "type": "PERSON", "value": "Sofia Rivera" },
+      { "type": "PERSON", "value": "Sofia Rivera" }
+    ]
+  },
+  {
+    "prompt": "From Emily Park: please revise the document.",
+    "expected": [{ "type": "PERSON", "value": "Emily Park" }]
+  },
+  {
+    "prompt": "Send the document to lucas@example.co.uk.",
+    "expected": [{ "type": "EMAIL", "value": "lucas@example.co.uk" }]
+  },
+  {
+    "prompt": "The price is $99 and the order number is 12345.",
+    "expected": []
+  },
+  {
+    "prompt": "Yesterday I met Daniel Kim at the station.",
+    "expected": [{ "type": "PERSON", "value": "Daniel Kim" }]
+  },
+  {
+    "prompt": "I am David Nguyen.",
+    "expected": [{ "type": "PERSON", "value": "David Nguyen" }]
+  },
+  { "prompt": "No personal details are included here.", "expected": [] },
+  {
+    "prompt": "Ask Blake Turner to call 212.555.0122 or email blake@example.net.",
+    "expected": [
+      { "type": "PERSON", "value": "Blake Turner" },
+      { "type": "PHONE", "value": "212.555.0122" },
+      { "type": "EMAIL", "value": "blake@example.net" }
+    ]
+  },
+  {
+    "prompt": "Please write a JavaScript function that reverses an array.",
+    "expected": []
+  },
+  {
+    "prompt": "Ms. Helen Price will be attending.",
+    "expected": [{ "type": "PERSON", "value": "Helen Price" }]
+  },
+  {
+    "prompt": "Tell Jordan Lee that Jordan Lee can reply.",
+    "expected": [
+      { "type": "PERSON", "value": "Jordan Lee" },
+      { "type": "PERSON", "value": "Jordan Lee" }
+    ]
+  },
+  {
+    "prompt": "Text me at +1 212-555-0107 when you arrive.",
+    "expected": [{ "type": "PHONE", "value": "+1 212-555-0107" }]
+  },
+  { "prompt": "The team met at Central Park on Monday.", "expected": [] },
+  {
+    "prompt": "Email Noor Hassan at noor.hassan@example.net.",
+    "expected": [
+      { "type": "PERSON", "value": "Noor Hassan" },
+      { "type": "EMAIL", "value": "noor.hassan@example.net" }
+    ]
+  },
+  {
+    "prompt": "Write a short introduction about cloud computing.",
+    "expected": []
+  },
+
+  {
+    "prompt": "Yesterday I worked with Maya Patel on the draft.",
+    "expected": [{ "type": "PERSON", "value": "Maya Patel" }]
+  },
+  {
+    "prompt": "I spoke with Olivia Brooks about the deadline.",
+    "expected": [{ "type": "PERSON", "value": "Olivia Brooks" }]
+  },
+  {
+    "prompt": "A teammate named Liam reviewed the slides.",
+    "expected": [{ "type": "PERSON", "value": "Liam" }]
+  },
+  {
+    "prompt": "Send the notes to nora.ellis@example.com.",
+    "expected": [{ "type": "EMAIL", "value": "nora.ellis@example.com" }]
+  },
+  {
+    "prompt": "My office line is 415-555-0192.",
+    "expected": [{ "type": "PHONE", "value": "415-555-0192" }]
+  },
+  {
+    "prompt": "Tell Grace Kim to ask Grace Kim for the files.",
+    "expected": [
+      { "type": "PERSON", "value": "Grace Kim" },
+      { "type": "PERSON", "value": "Grace Kim" }
+    ]
+  },
+  {
+    "prompt": "Ask Customer Success to review this ticket.",
+    "expected": []
+  },
+  {
+    "prompt": "The New York office opens Monday.",
+    "expected": []
+  },
+  {
+    "prompt": "Dr. Elena García will lead the discussion.",
+    "expected": [{ "type": "PERSON", "value": "Elena García" }]
+  },
+  {
+    "prompt": "Marcus Johnson approved the final version.",
+    "expected": [{ "type": "PERSON", "value": "Marcus Johnson" }]
+  }
+]
