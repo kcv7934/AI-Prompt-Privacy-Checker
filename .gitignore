@@ -223,3 +223,6 @@ __marimo__/
 node_modules/
 dist/
 .DS_Store
+
+# results from evaluation 
+evaluation/results.json
