@@ -173,5 +173,205 @@
   {
     "prompt": "Marcus Johnson approved the final version.",
     "expected": [{ "type": "PERSON", "value": "Marcus Johnson" }]
+  },
+
+  {
+    "prompt": "Could you forward the agenda to Nina Flores?",
+    "expected": [{ "type": "PERSON", "value": "Nina Flores" }]
+  },
+  {
+    "prompt": "The document was edited by Omar Haddad yesterday.",
+    "expected": [{ "type": "PERSON", "value": "Omar Haddad" }]
+  },
+  {
+    "prompt": "I received feedback from Chloe Bennett this morning.",
+    "expected": [{ "type": "PERSON", "value": "Chloe Bennett" }]
+  },
+  {
+    "prompt": "Remind José Martínez to submit the form.",
+    "expected": [{ "type": "PERSON", "value": "José Martínez" }]
+  },
+  {
+    "prompt": "Dr. Ana María López is presenting tomorrow.",
+    "expected": [{ "type": "PERSON", "value": "Ana María López" }]
+  },
+  {
+    "prompt": "Follow up with Anne-Marie Carter after lunch.",
+    "expected": [{ "type": "PERSON", "value": "Anne-Marie Carter" }]
+  },
+  {
+    "prompt": "Send the proposal to D'Andre Wilson.",
+    "expected": [{ "type": "PERSON", "value": "D'Andre Wilson" }]
+  },
+  {
+    "prompt": "Can you ask Aisha Rahman and Noah Evans to join?",
+    "expected": [
+      { "type": "PERSON", "value": "Aisha Rahman" },
+      { "type": "PERSON", "value": "Noah Evans" }
+    ]
+  },
+  {
+    "prompt": "Mina Park reviewed the draft with Ethan Brooks.",
+    "expected": [
+      { "type": "PERSON", "value": "Mina Park" },
+      { "type": "PERSON", "value": "Ethan Brooks" }
+    ]
+  },
+  {
+    "prompt": "I met Priya yesterday at the conference.",
+    "expected": [{ "type": "PERSON", "value": "Priya" }]
+  },
+  {
+    "prompt": "My neighbor Carlos helped with the presentation.",
+    "expected": [{ "type": "PERSON", "value": "Carlos" }]
+  },
+  {
+    "prompt": "This summary was written by Zoe.",
+    "expected": [{ "type": "PERSON", "value": "Zoe" }]
+  },
+  {
+    "prompt": "Reply to me after Sofia Chen approves the changes.",
+    "expected": [{ "type": "PERSON", "value": "Sofia Chen" }]
+  },
+  {
+    "prompt": "The approval came from Fatima Ali, not the support team.",
+    "expected": [{ "type": "PERSON", "value": "Fatima Ali" }]
+  },
+  {
+    "prompt": "Please ask Peter O'Neill to review the notes.",
+    "expected": [{ "type": "PERSON", "value": "Peter O'Neill" }]
+  },
+  {
+    "prompt": "Contact Benjamin Clark at ben.clark@example.com.",
+    "expected": [
+      { "type": "PERSON", "value": "Benjamin Clark" },
+      { "type": "EMAIL", "value": "ben.clark@example.com" }
+    ]
+  },
+  {
+    "prompt": "Send meeting details to leila.khan@example.net and Aaron White.",
+    "expected": [
+      { "type": "EMAIL", "value": "leila.khan@example.net" },
+      { "type": "PERSON", "value": "Aaron White" }
+    ]
+  },
+  {
+    "prompt": "Morgan Reed can be reached at (415) 555-0138.",
+    "expected": [
+      { "type": "PERSON", "value": "Morgan Reed" },
+      { "type": "PHONE", "value": "(415) 555-0138" }
+    ]
+  },
+  {
+    "prompt": "Ask Elena Torres to email elena.torres@example.org or call 202-555-0164.",
+    "expected": [
+      { "type": "PERSON", "value": "Elena Torres" },
+      { "type": "EMAIL", "value": "elena.torres@example.org" },
+      { "type": "PHONE", "value": "202-555-0164" }
+    ]
+  },
+  {
+    "prompt": "Follow up with Marcus Hill at +1 646-555-0173.",
+    "expected": [
+      { "type": "PERSON", "value": "Marcus Hill" },
+      { "type": "PHONE", "value": "+1 646-555-0173" }
+    ]
+  },
+  {
+    "prompt": "Both Isaac Romero and Mei Lin signed the form.",
+    "expected": [
+      { "type": "PERSON", "value": "Isaac Romero" },
+      { "type": "PERSON", "value": "Mei Lin" }
+    ]
+  },
+  {
+    "prompt": "Tell Olivia Reed that Olivia Reed can leave early.",
+    "expected": [
+      { "type": "PERSON", "value": "Olivia Reed" },
+      { "type": "PERSON", "value": "Olivia Reed" }
+    ]
+  },
+  {
+    "prompt": "Message samuel.price@example.com about the schedule.",
+    "expected": [{ "type": "EMAIL", "value": "samuel.price@example.com" }]
+  },
+  {
+    "prompt": "Please CC team-leads@example.org on the reply.",
+    "expected": [{ "type": "EMAIL", "value": "team-leads@example.org" }]
+  },
+  {
+    "prompt": "The alert came from helpdesk@example.net.",
+    "expected": [{ "type": "EMAIL", "value": "helpdesk@example.net" }]
+  },
+  {
+    "prompt": "Call me at 202.555.0181 after the meeting.",
+    "expected": [{ "type": "PHONE", "value": "202.555.0181" }]
+  },
+  {
+    "prompt": "Our support number is (718) 555-0110.",
+    "expected": [{ "type": "PHONE", "value": "(718) 555-0110" }]
+  },
+  {
+    "prompt": "Text (646) 555-0155 or email update@example.com.",
+    "expected": [
+      { "type": "PHONE", "value": "(646) 555-0155" },
+      { "type": "EMAIL", "value": "update@example.com" }
+    ]
+  },
+  {
+    "prompt": "The assigned department is Product Operations.",
+    "expected": []
+  },
+  {
+    "prompt": "I asked the Design Review team for feedback.",
+    "expected": []
+  },
+  {
+    "prompt": "Schedule the Cloud Security workshop for Thursday.",
+    "expected": []
+  },
+  {
+    "prompt": "The report discusses Los Angeles traffic patterns.",
+    "expected": []
+  },
+  {
+    "prompt": "Our office moved to 450 Park Avenue.",
+    "expected": []
+  },
+  {
+    "prompt": "The API returned status code 404.",
+    "expected": []
+  },
+  {
+    "prompt": "Compare Python and JavaScript performance.",
+    "expected": []
+  },
+  {
+    "prompt": "The deliverable is called Client Success.",
+    "expected": []
+  },
+  {
+    "prompt": "Please prepare the Weekly Summary for Friday.",
+    "expected": []
+  },
+  {
+    "prompt": "Explain how database indexing improves queries.",
+    "expected": []
+  },
+  {
+    "prompt": "Email Harper Singh at harper.singh@example.net and text 312-555-0118.",
+    "expected": [
+      { "type": "PERSON", "value": "Harper Singh" },
+      { "type": "EMAIL", "value": "harper.singh@example.net" },
+      { "type": "PHONE", "value": "312-555-0118" }
+    ]
+  },
+  {
+    "prompt": "After the meeting, Mateo Ruiz told Ava Collins to call (303) 555-0124.",
+    "expected": [
+      { "type": "PERSON", "value": "Mateo Ruiz" },
+      { "type": "PERSON", "value": "Ava Collins" },
+      { "type": "PHONE", "value": "(303) 555-0124" }
+    ]
   }
 ]

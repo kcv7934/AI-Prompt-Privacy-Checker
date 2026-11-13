@@ -1,49 +1,37 @@
 
-# Evaluation
+## Evaluation
 
-This folder contains the evaluation dataset and script for the AI Prompt Privacy Checker.
+The evaluation system tests how accurately the detector identifies personal information in synthetic prompts.
 
-## Dataset
+The dataset contains 80 prompts covering:
+- Person names, including single names and names with different formats
+- Email addresses and phone numbers
+- Prompts containing multiple identifiers
+- Prompts without personal information
 
-The dataset contains 40 synthetic prompts with manually labeled sensitive information, including:
+### Running the Evaluation
 
-- Names
-- Email addresses
-- Phone numbers
-- Prompts without sensitive information
-
-The dataset includes different sentence structures and more challenging examples for testing.
-
-## Running the Evaluation
-
-From the project root, run:
+Run the following command:
 
 ```bash
 node evaluation/evaluate.js
 ```
 
-## Metrics
+The script calculates precision, recall, and F1 scores for each identifier type and overall.
 
-The script compares the detected identifiers against the expected labels using exact text spans and entity types.
+It also displays false positives and false negatives, including the prompt and text that caused each error.
 
-- **True Positives (TP):** Correctly detected identifiers.
-- **False Positives (FP):** Incorrectly detected identifiers.
-- **False Negatives (FN):** Identifiers the detector missed.
-- **Precision:** Percentage of detections that were correct.
-- **Recall:** Percentage of actual identifiers detected.
-- **F1 Score:** Balance between precision and recall.
+Results are automatically saved to `evaluation/results.json`.
 
-## Results
-
-The current regex and heuristic-based detector produced the following results:
+### Current Results (11/13/26)
 
 | Type | Precision | Recall | F1 |
-|------|-----------|--------|----|
-| Person | 90.0% | 72.0% | 80.0% |
-| Email | 100% | 100% | 100% |
-| Phone | 100% | 100% | 100% |
-| Overall | 94.3% | 82.5% | 88.0% |
+|---|---|---|---|
+| PERSON | 0.933 | 0.519 | 0.667 |
+| EMAIL | 1.000 | 1.000 | 1.000 |
+| PHONE | 1.000 | 1.000 | 1.000 |
+| OVERALL | 0.967 | 0.694 | 0.808 |
 
-The detector performed well on emails and phone numbers but missed 7 names and incorrectly detected 2 names.
+These results are from the current heuristic-based detector using the 80-prompt dataset.
 
-These results are based on a small synthetic dataset and do not necessarily represent real world performance.
+The evaluation will also be used to measure performance after integrating the pretrained NER model.
