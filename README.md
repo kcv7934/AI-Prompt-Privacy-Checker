@@ -12,20 +12,65 @@ All processing is local. The extension does not call inference APIs, log prompts
 - `extension/background.js`: local scan message handler
 - `demo/`: browser demo using the same core modules
 - `test/`: Node automated checks
-- `scripts/`: dependency-free build and demo server
+- `scripts/`: build and local demo server
 
 This repository is standalone from the production Accord codebase. Building or loading it does not modify the production Accord extension.
 
-## Install, test, and build
+See [Technical architecture](ARCHITECTURE.md) and the [presentation and video guide](PROGRESS_DEMO.md).
 
-Requires Node.js 18 or newer. There are no third-party dependencies, so installation is optional; `npm install` only creates local package metadata.
+## Windows quick start for Kevin
+
+**Fastest option:** Get the prebuilt `dist/extension` folder from Antony. If it arrives as a ZIP, extract it to a permanent folder. Open `chrome://extensions`, enable **Developer mode**, then click **Load unpacked** and select the extracted folder containing `manifest.json`. Chrome is the only setup required for the prebuilt version.
+
+**Build from source:** Once the NER changes are on `dev`, open Git Bash in your existing clone and run:
 
 ```bash
+git switch dev
+git pull --ff-only origin dev
+```
+
+For a fresh clone, use:
+
+```bash
+git clone --branch dev https://github.com/kcv7934/AI-Prompt-Privacy-Checker.git
+cd AI-Prompt-Privacy-Checker
+```
+
+Get the `accord-ner-v0.3.1` model folder separately from Antony and follow the layout and build commands below. Check that `manifest.json` in the built folder reports version `0.5.0`. After rebuilding into the same folder, click **Reload** on the extension card and refresh ChatGPT.
+
+## Install, test, and build
+
+Requires Node.js 20 or newer. Install the pinned tokenizer and ONNX Runtime dependencies with `npm ci`.
+
+The build also needs the **Accord NER v0.3.1** model export. Get the model folder from a teammate or copy it from an Accord Guard installation that ships that version. Copy the model folder only into this repository so the files are laid out as follows:
+
+```text
+models/accord-ner-v0.3.1/
+  config.json
+  tokenizer.json
+  tokenizer_config.json
+  onnx/model_quantized.onnx
+```
+
+On Windows, Chrome normally stores installed extensions under
+`%LOCALAPPDATA%\Google\Chrome\User Data\<profile>\Extensions\<extension-id>\<version>\`.
+The `models/accord-ner-v0.3.1` folder is inside the Accord Guard installation if that build ships the model. The weights are kept out of Git. A build copies the weights and runtime into the unpacked extension, which can then run on another computer without a separate Accord install.
+
+```bash
+npm ci
 npm test
 npm run build
 ```
 
 The build creates `dist/extension`, the exact directory to load in Chrome.
+
+To locate it from Git Bash on Windows:
+
+```bash
+explorer.exe "$(cygpath -w "$PWD/dist/extension")"
+```
+
+If the build reports a missing model file, check for an extra nested folder after extraction. If the composer pill is missing, check the extension’s toolbar toggle and refresh ChatGPT. Run one practice scan before recording since the first scan loads the model.
 
 ## Load the unpacked extension
 
@@ -59,9 +104,10 @@ Ask Jordan Lee to email jordan.lee@example.com or call (212) 555-0147. Jordan Le
 
 ## What works now
 
+- Person-name detection with Accord NER v0.3.1 in the browser. WordPiece tokens are mapped to exact character offsets.
 - Email detection by regular expression, with exact original text and character offsets.
 - Common US phone formats by regular expression, including `(212) 555-0147`, `212-555-0147`, `212.555.0147`, `212 555 0147`, ten contiguous digits, and optional US country code.
-- Deterministic overlap removal that prioritizes email/phone regex matches over heuristic person matches.
+- Deterministic overlap removal that prioritizes complete email and phone matches over overlapping name matches.
 - Debounced live detection while the user types, plus a manual **Scan now** fallback.
 - Accord-style violet span highlights drawn over textarea and contenteditable composers using the production extension's range/mirror approach.
 - A compact pill anchored inside the ChatGPT composer bar; detailed findings stay in a small click-to-open popover.
@@ -79,17 +125,17 @@ Ask Jordan Lee to email jordan.lee@example.com or call (212) 555-0147. Jordan Le
 | --- | --- | --- |
 | Email | Regex | Implemented |
 | US phone | Regex | Implemented |
-| Person | Conservative contextual heuristic | Baseline only; **not pretrained ML** |
+| Person | Accord NER v0.3.1 (quantized DistilBERT ONNX) | Local model, with a labeled rule-based fallback |
 
-The production Accord extension was inspected. Its person detector uses `@huggingface/transformers`, a bundled quantized ONNX model, WebAssembly runtime assets, token normalization, and a service-worker pipeline. That is real local pretrained NER, but moving the model/runtime into this small milestone would add substantial packaging and reliability work. This prototype therefore keeps a clean `detectPersonNames(text)` interface and uses an honestly labeled heuristic baseline until pretrained NER is integrated.
+The prototype reuses Accord’s model and WordPiece alignment with Tokenizers.js and the WASM-only ONNX Runtime. The extension runs inference in its Manifest V3 service worker. The independent demo runs the same scanner on localhost. All model assets are packaged locally and no prompt is sent to an inference service.
 
-The baseline recognizes title-cased names after contextual phrases such as “my name is,” “ask,” “contact,” or a title such as “Dr.” It also recognizes exact repeats after one contextual match. It can produce false positives, generally misses lowercase names, misses names without one of its context cues, and may miss or truncate unusual multi-part names. It does not use a hardcoded list of demo names.
+The model checks the first 510 WordPiece tokens and surfaces a limited-scan notice for longer prompts. Email and phone checks still cover the full prompt. If name inference or alignment fails, the UI labels the fallback scan. The fallback looks for title-cased names after phrases such as “contact” and “signed by,” so it can miss names outside those patterns. Both detectors can miss names or flag ordinary text. Review the protected prompt before sending.
 
 Phone regex is US-focused and can mistake some formatted numeric identifiers for phone numbers. ChatGPT can change its DOM, so selectors may require maintenance. The composer event approach matches current common textarea/ProseMirror patterns but still requires live browser verification on the signed-in ChatGPT site.
 
 Placeholder mappings are held in `chrome.storage.session` per browser tab. They survive normal MV3 service-worker suspension/restarts, but disappear when the tab/browser session ends or the extension is reloaded. This prototype shows restored responses as plain-text sidecars, so the preview does not preserve rich Markdown formatting. It intentionally leaves ChatGPT's source response untouched.
 
-The implementation ports the small, proven pieces of production Accord Guard that fit this milestone: ChatGPT composer selectors, composer-shell positioning, contenteditable range and textarea-mirror highlighting, native setter/input-event behavior, stale async-scan protection, tab-scoped placeholder identity, assistant-response observation, and a separate resolved-response presentation. It does not include production policy evaluation, telemetry, accounts, attachments, submission interception, React/WXT infrastructure, or the large neural NER runtime.
+The prototype uses plain JavaScript and focuses on composer highlighting, manual protection, and local response restoration.
 
 ## Automated verification
 
@@ -97,7 +143,7 @@ The implementation ports the small, proven pieces of production Accord Guard tha
 
 - email and multiple phone formats;
 - exact source offsets;
-- the labeled person-name heuristic;
+- the rule-based baseline, NER token alignment, and merging NER output with regex findings;
 - repeated entity placeholder reuse;
 - deterministic overlap handling;
 - preservation of surrounding text;
@@ -108,7 +154,7 @@ The implementation ports the small, proven pieces of production Accord Guard tha
 
 The repository also includes `test/fixtures/chatgpt-response.html`, a browser-level DOM fixture covering both a standard ChatGPT assistant turn and the card-based ChatGPT Work output layout.
 
-Automated tests verify the core modules. They do not prove behavior against the live ChatGPT DOM; complete the manual checklist below before recording.
+The build and 11 automated tests pass. The packaged model also passed an inference and restoration smoke test in the unpacked Chrome extension on macOS, and the standalone demo ran real inference. Complete the live Windows checklist below before recording.
 
 ## Manual browser checklist
 
@@ -123,8 +169,6 @@ Automated tests verify the core modules. They do not prove behavior against the 
 
 ## Next steps toward the final project
 
-1. Package and evaluate a compact pretrained PERSON NER model locally, retaining exact-offset normalization and the same detector interface.
-2. Create a labeled evaluation set and report precision, recall, and F1 separately for each entity type and overall.
-3. Harden ChatGPT composer selectors and add browser-level integration tests.
-4. Evaluate whether an opt-in pre-send warning is useful after live detection/manual protection is reliable.
-5. Broaden format, international phone, adversarial, and accessibility testing.
+1. Build a labeled evaluation set, compare the NER model with the rule-based baseline, and report precision, recall, F1, and scan latency.
+2. Verify the final unpacked build in standard ChatGPT and Work mode on Windows Chrome.
+3. Broaden format, international phone, and accessibility testing as time allows.
