@@ -1,4 +1,4 @@
-import { scanPrompt } from "./core/scanner.js";
+import { scanLocally } from "./core/local-scan.js";
 import { rehydrateText } from "./core/rehydrator.js";
 import { createPlaceholderSession } from "./core/placeholder-session.js";
 
@@ -64,7 +64,7 @@ async function handleScan(message, sender) {
   if (!enabled) return { ok: false, error: "The privacy checker is disabled." };
 
   const { key, session } = await getTabSession(sender.tab?.id);
-  const result = scanPrompt(String(message.text ?? ""), {
+  const result = await scanLocally(String(message.text ?? ""), {
     placeholderFor: (type, originalText) => session.assign(type, originalText)
   });
   await persistSession(key, session);

@@ -1,4 +1,4 @@
-import { scanPrompt } from "../extension/core/scanner.js";
+import { scanLocally, nameScanNotice } from "../extension/core/local-scan.js";
 import { rehydrateText } from "../extension/core/rehydrator.js";
 
 const prompt = document.querySelector("#prompt");
@@ -12,11 +12,12 @@ const findings = document.querySelector("#findings");
 let result = null;
 let scannedText = "";
 let scanTimer = 0;
+let scanRevision = 0;
 const placeholderVault = new Map();
 
 scanButton.addEventListener("click", scan);
-redactButton.addEventListener("click", () => {
-  if (!result || prompt.value !== scannedText) scan();
+redactButton.addEventListener("click", async () => {
+  if (!result || prompt.value !== scannedText) await scan();
   if (!result?.findings.length || prompt.value !== scannedText) return;
 
   for (const finding of result.findings) placeholderVault.set(finding.placeholder, finding.originalText);
@@ -39,6 +40,8 @@ restoreButton.addEventListener("click", () => {
 });
 
 prompt.addEventListener("input", () => {
+  scanRevision++;
+  result = null;
   redactButton.disabled = true;
   status.textContent = "Checking as you type…";
   window.clearTimeout(scanTimer);
@@ -47,13 +50,21 @@ prompt.addEventListener("input", () => {
 
 scan();
 
-function scan() {
-  scannedText = prompt.value;
-  result = scanPrompt(scannedText);
+async function scan() {
+  window.clearTimeout(scanTimer);
+  const revision = ++scanRevision;
+  const text = prompt.value;
+  redactButton.disabled = true;
+  status.textContent = "Checking locally…";
+  const scanResult = await scanLocally(text);
+  if (revision !== scanRevision || prompt.value !== text) return;
+  scannedText = text;
+  result = scanResult;
   redactButton.disabled = result.findings.length === 0;
-  status.textContent = result.findings.length
+  const summary = result.findings.length
     ? `${result.findings.length} item${result.findings.length === 1 ? "" : "s"} found locally.`
     : "No identifiers found.";
+  status.textContent = [summary, nameScanNotice(result.nameScanStatus)].filter(Boolean).join(" ");
   render(result.findings);
 }
 

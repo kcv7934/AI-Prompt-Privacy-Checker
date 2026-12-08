@@ -1,18 +1,30 @@
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { realpath, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const contentTypes = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = await realpath(path.join(projectRoot, "dist"));
+const fixtures = path.join(projectRoot, "test", "fixtures");
+const contentTypes = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".wasm": "application/wasm"
+};
 
 const server = createServer(async (request, response) => {
   const requestPath = new URL(request.url, "http://127.0.0.1").pathname;
   const relative = requestPath === "/" ? "demo/index.html" : requestPath.replace(/^\//, "");
-  const file = path.resolve(root, relative);
+  const fixturePrefix = "test/fixtures/";
+  const isFixture = relative.startsWith(fixturePrefix);
+  const allowedRoot = isFixture ? fixtures : root;
+  const file = path.resolve(allowedRoot, isFixture ? relative.slice(fixturePrefix.length) : relative);
 
-  if (!file.startsWith(`${root}${path.sep}`)) {
+  if (!file.startsWith(`${allowedRoot}${path.sep}`)) {
     response.writeHead(403).end("Forbidden");
     return;
   }

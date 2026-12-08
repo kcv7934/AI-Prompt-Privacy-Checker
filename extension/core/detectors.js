@@ -11,17 +11,17 @@ const NAME_PATTERNS = [
 
 /**
  * @typedef {'EMAIL'|'PHONE'|'PERSON'} EntityType
- * @typedef {{type: EntityType, originalText: string, start: number, end: number, method: 'regex'|'heuristic'}} Finding
+ * @typedef {{type: EntityType, originalText: string, start: number, end: number, method: 'regex'|'heuristic'|'ner'}} Finding
  */
 
 /** @param {string} text @returns {Finding[]} */
-export function detectIdentifiers(text) {
+export function detectIdentifiers(text, personFindings) {
   if (typeof text !== "string" || !text) return [];
 
   const candidates = [
     ...regexFindings(text, EMAIL_PATTERN, "EMAIL"),
     ...regexFindings(text, PHONE_PATTERN, "PHONE"),
-    ...detectPersonNames(text)
+    ...(personFindings ?? detectPersonNames(text))
   ];
 
   return removeOverlaps(candidates);
@@ -67,14 +67,14 @@ export function detectPersonNames(text) {
 }
 
 /**
- * Prefer the earlier candidate; at the same position prefer regex EMAIL/PHONE
- * over heuristic PERSON and prefer the longer exact span.
+ * Prefer complete regex email/phone spans over overlapping PERSON spans.
  * @param {Finding[]} candidates
  * @returns {Finding[]}
  */
 export function removeOverlaps(candidates) {
   const priority = { EMAIL: 0, PHONE: 1, PERSON: 2 };
   const sorted = [...candidates].sort((a, b) =>
+    Number(a.type === "PERSON") - Number(b.type === "PERSON") ||
     a.start - b.start || priority[a.type] - priority[b.type] || b.end - a.end
   );
   const accepted = [];

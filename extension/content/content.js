@@ -223,13 +223,21 @@ async function scanCurrentPrompt(manual = false) {
   try {
     const response = await withTimeout(
       chrome.runtime.sendMessage({ type: "SCAN_PROMPT", text }),
-      3000,
+      28000,
       "Local scan timed out. Try reloading the extension."
     );
     if (revision !== scanRevision || getComposerText(attachedComposer) !== text) return;
     if (!response?.ok) throw new Error(response?.error || "Scan failed.");
     lastResult = response.result;
     renderFindings(lastResult.findings);
+    const nameScanNotice = {
+      fallback: "Name model unavailable. Used basic name rules.",
+      limited: "Name model checked only the first 510 tokens."
+    }[lastResult.nameScanStatus];
+    if (nameScanNotice) {
+      setStatus(nameScanNotice, "warning");
+      root.querySelector(".appc-trigger-summary").textContent = "Limited scan";
+    }
   } catch (error) {
     if (revision !== scanRevision) return;
     lastResult = null;
@@ -248,20 +256,22 @@ async function redactCurrentPrompt() {
   }
   if (!lastResult.findings.length) return;
 
+  const result = lastResult;
   const stored = await chrome.runtime.sendMessage({
     type: "STORE_PLACEHOLDERS",
-    replacements: lastResult.findings.map(({ placeholder, originalText }) => ({ placeholder, originalText }))
+    replacements: result.findings.map(({ placeholder, originalText }) => ({ placeholder, originalText }))
   });
   if (!stored?.ok) {
     setStatus("Could not create the local restoration map.", "error");
     return;
   }
 
-  const protectedCount = lastResult.findings.length;
+  if (lastResult !== result || getComposerText(attachedComposer) !== currentText) return;
+  const protectedCount = result.findings.length;
   suppressComposerInput = true;
-  setComposerText(attachedComposer, lastResult.redactedText);
+  setComposerText(attachedComposer, result.redactedText);
   suppressComposerInput = false;
-  lastScanText = lastResult.redactedText;
+  lastScanText = result.redactedText;
   lastResult = null;
   clearFindings();
   clearEntityDecorations();
