@@ -24,6 +24,3 @@ jobs:
 
       - name: Run evaluation
         run: node evaluation/evaluate.js
-
-      - name: Build extension
-        run: npm run build

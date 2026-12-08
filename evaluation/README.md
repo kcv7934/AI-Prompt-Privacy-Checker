@@ -1,29 +1,25 @@
+# Evaluation
 
-## Evaluation
+The evaluation measures how accurately the extension detects personal information using a dataset of 80 synthetic prompts.
 
-The evaluation system tests how accurately the detector identifies personal information in synthetic prompts.
-
-The dataset contains 80 prompts covering:
-- Person names, including single names and names with different formats
-- Email addresses and phone numbers
-- Prompts containing multiple identifiers
+The dataset includes:
+- Person names
+- Email addresses
+- Phone numbers
+- Prompts with multiple identifiers
 - Prompts without personal information
 
-### Running the Evaluation
+## Baseline Evaluation
 
-Run the following command:
+Run:
 
 ```bash
 node evaluation/evaluate.js
 ```
 
-The script calculates precision, recall, and F1 scores for each identifier type and overall.
+The results are saved to `evaluation/results.json`.
 
-It also displays false positives and false negatives, including the prompt and text that caused each error.
-
-Results are automatically saved to `evaluation/results.json`.
-
-### Current Results (11/13/26)
+### Initial Results (Without Pretrained Model)
 
 | Type | Precision | Recall | F1 |
 |---|---|---|---|
@@ -32,6 +28,25 @@ Results are automatically saved to `evaluation/results.json`.
 | PHONE | 1.000 | 1.000 | 1.000 |
 | OVERALL | 0.967 | 0.694 | 0.808 |
 
-These results are from the current heuristic-based detector using the 80-prompt dataset.
+## Pretrained Model Evaluation
 
-The evaluation will also be used to measure performance after integrating the pretrained NER model.
+After installing the dependencies and setting up the model files, run:
+
+```bash
+npm ci
+npm run demo
+```
+
+Open http://127.0.0.1:4173/evaluation/model.html in Chrome and click Run Evaluation.
+
+Both detection methods are evaluated using the same dataset.
+
+The evaluation reports:
+- Precision, recall and F1 scores
+- False positives and false negatives
+- First-scan latency
+- Average warm-scan latency
+
+The results can be downloaded as `model-results.json`.
+
+The evaluation stops if the pretrained model fails or falls back to the heuristic detector.
