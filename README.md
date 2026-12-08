@@ -6,6 +6,7 @@ All processing is local. The extension does not call inference APIs, log prompts
 
 ## Project structure
 
+- `evaluation/`: synthetic dataset, baseline and pretrained model evaluation, and results
 - `extension/core/`: detection, overlap handling, stable placeholder sessions, redaction, and response restoration
 - `extension/content/`: small ChatGPT panel and composer integration
 - `extension/popup/`: enable/disable control
@@ -121,11 +122,11 @@ Ask Jordan Lee to email jordan.lee@example.com or call (212) 555-0147. Jordan Le
 
 ## Detection methods and limitations
 
-| Entity | Current method | Status |
-| --- | --- | --- |
-| Email | Regex | Implemented |
-| US phone | Regex | Implemented |
-| Person | Accord NER v0.3.1 (quantized DistilBERT ONNX) | Local model, with a labeled rule-based fallback |
+| Entity   | Current method                                | Status                                          |
+| -------- | --------------------------------------------- | ----------------------------------------------- |
+| Email    | Regex                                         | Implemented                                     |
+| US phone | Regex                                         | Implemented                                     |
+| Person   | Accord NER v0.3.1 (quantized DistilBERT ONNX) | Local model, with a labeled rule-based fallback |
 
 The prototype reuses Accord’s model and WordPiece alignment with Tokenizers.js and the WASM-only ONNX Runtime. The extension runs inference in its Manifest V3 service worker. The independent demo runs the same scanner on localhost. All model assets are packaged locally and no prompt is sent to an inference service.
 
@@ -156,6 +157,22 @@ The repository also includes `test/fixtures/chatgpt-response.html`, a browser-le
 
 The build and 11 automated tests pass. The packaged model also passed an inference and restoration smoke test in the unpacked Chrome extension on macOS, and the standalone demo ran real inference. Complete the live Windows checklist below before recording.
 
+## Evaluation Results
+
+Both the baseline and pretrained NER model were evaluated using the same 80 synthetic prompts.
+
+| Metric           | Baseline | Pretrained Model |
+| ---------------- | -------: | ---------------: |
+| Person Precision |    0.933 |            0.980 |
+| Person Recall    |    0.519 |            0.907 |
+| Person F1        |    0.667 |            0.942 |
+| Overall F1       |    0.808 |            0.964 |
+| Detection Errors |       28 |                6 |
+
+The first scan took 251 ms, with an average warm-scan latency of 15.83 ms.
+
+See the [evaluation documentation](evaluation/README.md) for detailed results and instructions.
+
 ## Manual browser checklist
 
 1. Load `dist/extension` and confirm the popup toggle hides/shows the panel after changing state.
@@ -167,8 +184,8 @@ The build and 11 automated tests pass. The packaged model also passed an inferen
 7. Use the same person in a second prompt and confirm the placeholder number remains stable.
 8. Reload ChatGPT and repeat once to catch selector/lifecycle issues.
 
-## Next steps toward the final project
+## Future Improvements
 
-1. Build a labeled evaluation set, compare the NER model with the rule-based baseline, and report precision, recall, F1, and scan latency.
-2. Verify the final unpacked build in standard ChatGPT and Work mode on Windows Chrome.
-3. Broaden format, international phone, and accessibility testing as time allows.
+- Improve person-name detection to reduce remaining detection errors.
+- Expand support for international phone numbers.
+- Broaden accessibility and browser compatibility testing.

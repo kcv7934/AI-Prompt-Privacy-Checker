@@ -50,3 +50,29 @@ The evaluation reports:
 The results can be downloaded as `model-results.json`.
 
 The evaluation stops if the pretrained model fails or falls back to the heuristic detector.
+
+## Final Results (With Pretrained Model)
+
+| Type | Precision | Recall | F1 |
+|---|---|---|---|
+| PERSON | 0.980 | 0.907 | 0.942 |
+| EMAIL | 1.000 | 1.000 | 1.000 |
+| PHONE | 1.000 | 1.000 | 1.000 |
+| OVERALL | 0.988 | 0.941 | 0.964 |
+
+### Comparison
+
+- Person recall increased from 51.9% to 90.7%.
+- Person F1 increased from 66.7% to 94.2%.
+- Overall F1 increased from 80.8% to 96.4%.
+- Total detection errors decreased from 28 to 6.
+- The remaining errors consisted of 5 false negatives and 1 false positive, all involving person names.
+- Email and phone detection remained unchanged.
+
+### Performance
+
+- First-scan latency: 251 ms
+- Average warm-scan latency: 15.83 ms
+
+Both methods were evaluated using the same 80 synthetic prompts.
+Latency was measured locally in Chrome.

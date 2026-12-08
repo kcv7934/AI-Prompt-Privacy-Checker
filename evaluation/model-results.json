@@ -1,0 +1,330 @@
+{
+  "baseline": {
+    "totalPrompts": 80,
+    "metrics": [
+      {
+        "type": "PERSON",
+        "TP": 28,
+        "FP": 2,
+        "FN": 26,
+        "precision": "0.933",
+        "recall": "0.519",
+        "F1": "0.667"
+      },
+      {
+        "type": "EMAIL",
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "precision": "1.000",
+        "recall": "1.000",
+        "F1": "1.000"
+      },
+      {
+        "type": "PHONE",
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "precision": "1.000",
+        "recall": "1.000",
+        "F1": "1.000"
+      },
+      {
+        "type": "OVERALL",
+        "TP": 59,
+        "FP": 2,
+        "FN": 26,
+        "precision": "0.967",
+        "recall": "0.694",
+        "F1": "0.808"
+      }
+    ],
+    "errors": [
+      {
+        "prompt": 4,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Alex Morgan",
+        "input": "Yesterday I met Alex Morgan at the library."
+      },
+      {
+        "prompt": 6,
+        "error": "False Positive",
+        "type": "PERSON",
+        "text": "Project Status",
+        "input": "Ask Project Status to review the report."
+      },
+      {
+        "prompt": 11,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Sam",
+        "input": "I spoke to Sam yesterday."
+      },
+      {
+        "prompt": 20,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Daniel Kim",
+        "input": "Yesterday I met Daniel Kim at the station."
+      },
+      {
+        "prompt": 31,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Maya Patel",
+        "input": "Yesterday I worked with Maya Patel on the draft."
+      },
+      {
+        "prompt": 32,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Olivia Brooks",
+        "input": "I spoke with Olivia Brooks about the deadline."
+      },
+      {
+        "prompt": 33,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Liam",
+        "input": "A teammate named Liam reviewed the slides."
+      },
+      {
+        "prompt": 37,
+        "error": "False Positive",
+        "type": "PERSON",
+        "text": "Customer Success",
+        "input": "Ask Customer Success to review this ticket."
+      },
+      {
+        "prompt": 40,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Marcus Johnson",
+        "input": "Marcus Johnson approved the final version."
+      },
+      {
+        "prompt": 41,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Nina Flores",
+        "input": "Could you forward the agenda to Nina Flores?"
+      },
+      {
+        "prompt": 42,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Omar Haddad",
+        "input": "The document was edited by Omar Haddad yesterday."
+      },
+      {
+        "prompt": 44,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "José Martínez",
+        "input": "Remind José Martínez to submit the form."
+      },
+      {
+        "prompt": 46,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Anne-Marie Carter",
+        "input": "Follow up with Anne-Marie Carter after lunch."
+      },
+      {
+        "prompt": 47,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "D'Andre Wilson",
+        "input": "Send the proposal to D'Andre Wilson."
+      },
+      {
+        "prompt": 48,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Noah Evans",
+        "input": "Can you ask Aisha Rahman and Noah Evans to join?"
+      },
+      {
+        "prompt": 49,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Mina Park",
+        "input": "Mina Park reviewed the draft with Ethan Brooks."
+      },
+      {
+        "prompt": 49,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Ethan Brooks",
+        "input": "Mina Park reviewed the draft with Ethan Brooks."
+      },
+      {
+        "prompt": 50,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Priya",
+        "input": "I met Priya yesterday at the conference."
+      },
+      {
+        "prompt": 51,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Carlos",
+        "input": "My neighbor Carlos helped with the presentation."
+      },
+      {
+        "prompt": 52,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Zoe",
+        "input": "This summary was written by Zoe."
+      },
+      {
+        "prompt": 53,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Sofia Chen",
+        "input": "Reply to me after Sofia Chen approves the changes."
+      },
+      {
+        "prompt": 57,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Aaron White",
+        "input": "Send meeting details to leila.khan@example.net and Aaron White."
+      },
+      {
+        "prompt": 58,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Morgan Reed",
+        "input": "Morgan Reed can be reached at (415) 555-0138."
+      },
+      {
+        "prompt": 60,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Marcus Hill",
+        "input": "Follow up with Marcus Hill at +1 646-555-0173."
+      },
+      {
+        "prompt": 61,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Isaac Romero",
+        "input": "Both Isaac Romero and Mei Lin signed the form."
+      },
+      {
+        "prompt": 61,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Mei Lin",
+        "input": "Both Isaac Romero and Mei Lin signed the form."
+      },
+      {
+        "prompt": 80,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Mateo Ruiz",
+        "input": "After the meeting, Mateo Ruiz told Ava Collins to call (303) 555-0124."
+      },
+      {
+        "prompt": 80,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Ava Collins",
+        "input": "After the meeting, Mateo Ruiz told Ava Collins to call (303) 555-0124."
+      }
+    ]
+  },
+  "model": {
+    "totalPrompts": 80,
+    "metrics": [
+      {
+        "type": "PERSON",
+        "TP": 49,
+        "FP": 1,
+        "FN": 5,
+        "precision": "0.980",
+        "recall": "0.907",
+        "F1": "0.942"
+      },
+      {
+        "type": "EMAIL",
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "precision": "1.000",
+        "recall": "1.000",
+        "F1": "1.000"
+      },
+      {
+        "type": "PHONE",
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "precision": "1.000",
+        "recall": "1.000",
+        "F1": "1.000"
+      },
+      {
+        "type": "OVERALL",
+        "TP": 80,
+        "FP": 1,
+        "FN": 5,
+        "precision": "0.988",
+        "recall": "0.941",
+        "F1": "0.964"
+      }
+    ],
+    "errors": [
+      {
+        "prompt": 2,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Taylor Brooks",
+        "input": "Contact Taylor Brooks at 646-555-0198."
+      },
+      {
+        "prompt": 8,
+        "error": "False Positive",
+        "type": "PERSON",
+        "text": "Email Priya Shah",
+        "input": "Email Priya Shah at priya.shah@example.com."
+      },
+      {
+        "prompt": 8,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Priya Shah",
+        "input": "Email Priya Shah at priya.shah@example.com."
+      },
+      {
+        "prompt": 29,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Noor Hassan",
+        "input": "Email Noor Hassan at noor.hassan@example.net."
+      },
+      {
+        "prompt": 58,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Morgan Reed",
+        "input": "Morgan Reed can be reached at (415) 555-0138."
+      },
+      {
+        "prompt": 79,
+        "error": "False Negative",
+        "type": "PERSON",
+        "text": "Harper Singh",
+        "input": "Email Harper Singh at harper.singh@example.net and text 312-555-0118."
+      }
+    ]
+  },
+  "latencyMs": {
+    "firstScan": 251,
+    "averageWarmScan": 15.83
+  }
+}
