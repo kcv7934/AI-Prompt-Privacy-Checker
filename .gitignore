@@ -11,6 +11,7 @@ __pycache__/
 build/
 develop-eggs/
 dist/
+/models/
 downloads/
 eggs/
 .eggs/
@@ -218,3 +219,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node/Chrome extension artifacts
+node_modules/
+dist/
+.DS_Store
+
+# results from evaluation 
+evaluation/results.json

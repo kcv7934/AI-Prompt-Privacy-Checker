@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Prompt Privacy Checker — Local Demo</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Accord Lab · CPE 595 · Group 17</p>
+      <div class="title-row"><h1>AI Prompt Privacy Checker</h1><span class="live-badge">Live local scan</span></div>
+      <p class="intro">Everything on this page runs locally. Names use Accord’s NER model. Email addresses and US phone numbers use pattern matching.</p>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="7">Ask Jordan Lee to email jordan.lee@example.com or call (212) 555-0147. Jordan Lee can confirm.</textarea>
+      <div class="actions">
+        <button id="scan" class="secondary" type="button">Scan now</button>
+        <button id="redact" type="button" disabled>Protect prompt</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+      <section>
+        <h2>Findings</h2>
+        <div id="findings" class="findings"><p>No scan yet.</p></div>
+      </section>
+      <section class="response-lab">
+        <div class="section-heading">
+          <span><h2>Local response restoration</h2><small>Demo harness — paste a placeholder-based AI response</small></span>
+          <button id="restore" class="secondary" type="button" disabled>Restore locally</button>
+        </div>
+        <textarea id="response" rows="3">I prepared the note for [PERSON_1] and will send it to [EMAIL_1].</textarea>
+        <div id="restored" class="restored" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="/demo/demo.js"></script>
+  </body>
+</html>

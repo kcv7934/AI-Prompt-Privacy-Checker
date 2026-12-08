@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Prompt Privacy Checker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="mark" aria-hidden="true"><i></i></span>
+        <span><strong>Accord</strong><small>AI Prompt Privacy Checker</small></span>
+      </header>
+      <p class="intro">Live local protection for ChatGPT prompts.</p>
+      <label class="toggle">
+        <input id="enabled" type="checkbox">
+        <span><strong>Prompt protection</strong><small>Detect identifiers while you type</small></span>
+      </label>
+      <p id="status" class="status" aria-live="polite"></p>
+      <p class="boundary">Email and phone: regex<br>Person names: heuristic baseline<br>Processing and response restoration: local only</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
