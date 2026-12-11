@@ -19,21 +19,21 @@ This repository is standalone from the production Accord codebase. Building or l
 
 See [Technical architecture](ARCHITECTURE.md) and the [presentation and video guide](PROGRESS_DEMO.md).
 
-## Windows quick start for Kevin
+## Windows Quick Start
 
 **Fastest option:** Get the prebuilt `dist/extension` folder from Antony. If it arrives as a ZIP, extract it to a permanent folder. Open `chrome://extensions`, enable **Developer mode**, then click **Load unpacked** and select the extracted folder containing `manifest.json`. Chrome is the only setup required for the prebuilt version.
 
-**Build from source:** Once the NER changes are on `dev`, open Git Bash in your existing clone and run:
+**Build from source:** Open Git Bash in your existing clone and run:
 
 ```bash
-git switch dev
-git pull --ff-only origin dev
+git switch main
+git pull --ff-only origin main
 ```
 
 For a fresh clone, use:
 
 ```bash
-git clone --branch dev https://github.com/kcv7934/AI-Prompt-Privacy-Checker.git
+git clone https://github.com/kcv7934/AI-Prompt-Privacy-Checker.git
 cd AI-Prompt-Privacy-Checker
 ```
 
@@ -172,6 +172,10 @@ Both the baseline and pretrained NER model were evaluated using the same 80 synt
 The first scan took 251 ms, with an average warm-scan latency of 15.83 ms.
 
 See the [evaluation documentation](evaluation/README.md) for detailed results and instructions.
+
+## AI Tools Used
+
+- ChatGPT: Used to generate test data for evaluation.
 
 ## Manual browser checklist
 
